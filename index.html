@@ -1,0 +1,3043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="365 Savings" />
+  <title>365-Day Savings Challenge</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%23ffffff'%3E365%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eaf0ee;
+      --bg-muted: #e2e8e6;
+      --text: #0f1f1d;
+      --text-secondary: #48605c;
+      --text-muted: #6c807c;
+      --border: #d5dfdc;
+      --border-strong: #b8c7c3;
+      --primary: #0f766e;
+      --primary-hover: #0d625b;
+      --primary-soft: #e0f2f1;
+      --primary-text: #ffffff;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #059669;
+      --success-bg: #10b981;
+      --success-soft: #d1fae5;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --info: #2563eb;
+      --info-soft: #dbeafe;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --shadow-sm: 0 1px 2px rgba(15, 31, 29, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 31, 29, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 31, 29, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1413;
+      --bg-elevated: #121f1d;
+      --bg-subtle: #182926;
+      --bg-muted: #203532;
+      --text: #eaf4f2;
+      --text-secondary: #9bb3ae;
+      --text-muted: #6e8a84;
+      --border: #233834;
+      --border-strong: #324f49;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-text: #06211d;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --success: #34d399;
+      --success-bg: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.18);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.18);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 600;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .save-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      filter: brightness(0.93);
+      background: var(--danger);
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: var(--danger-soft);
+      background: var(--bg-elevated);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      border-color: transparent;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Settings Strip inside KPI / Hero */
+    .settings-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* KPI Dashboard */
+    .hero-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-amount {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hero-total {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .hero-goal {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pct-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f766e 0%, #10b981 60%, #34d399 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .kpi-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+
+    .kpi-tile-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-tile-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-top: 3px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .kpi-tile-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Grid Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-form {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px 4px 2px 8px;
+    }
+
+    .jump-input {
+      width: 72px;
+      border: 0;
+      background: transparent;
+      padding: 5px 2px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .jump-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Savings Grid */
+    .grid-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      display: inline-block;
+    }
+
+    .swatch.done {
+      background: var(--success-bg);
+      border-color: var(--success-bg);
+    }
+
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 7px;
+    }
+
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      text-align: center;
+      user-select: none;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tile:active {
+      transform: scale(0.95);
+    }
+
+    .tile-num {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .tile-amt {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    .tile.completed {
+      background: linear-gradient(145deg, #059669 0%, #10b981 100%);
+      border-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+    }
+
+    [data-theme="dark"] .tile.completed {
+      background: linear-gradient(145deg, #0d9488 0%, #10b981 100%);
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .tile.completed .tile-amt {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .tile-check {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.15s ease, transform 0.2s ease;
+    }
+
+    .tile.completed .tile-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .tile-note-dot {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fde68a;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    @keyframes popTile {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    .tile.pop {
+      animation: popTile 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pulseJump {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.6); border-color: var(--accent); }
+      50% { box-shadow: 0 0 0 7px rgba(217, 119, 6, 0); border-color: var(--accent); }
+    }
+
+    .tile.highlight {
+      animation: pulseJump 0.9s ease 2;
+      z-index: 2;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+    }
+
+    /* History Tab */
+    .history-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      max-width: 340px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+
+    .month-group {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .month-meta {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .history-row:last-child {
+      border-bottom: 0;
+    }
+
+    .history-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .history-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .history-badge {
+      min-width: 48px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .history-info {
+      min-width: 0;
+    }
+
+    .history-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .tag-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-bank { background: var(--info-soft); color: var(--info); }
+    .tag-upi { background: var(--purple-soft); color: var(--purple); }
+    .tag-cash { background: var(--success-soft); color: var(--success); }
+    .tag-mf { background: var(--accent-soft); color: var(--accent); }
+
+    .history-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 460px;
+      margin-top: 2px;
+    }
+
+    .history-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Progress & Charts Tab */
+    .progress-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 250px;
+    }
+
+    .chart-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--text);
+      color: var(--bg-elevated);
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      transform: translate(-50%, -115%);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 5;
+    }
+
+    .range-row {
+      margin-bottom: 13px;
+    }
+
+    .range-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .range-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .range-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mini-track {
+      height: 9px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.4s ease;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-card {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      opacity: 0.62;
+      filter: grayscale(0.75);
+      transition: all 0.2s ease;
+    }
+
+    .badge-card.unlocked {
+      opacity: 1;
+      filter: none;
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .badge-emoji {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .badge-name {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .badge-status {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    .badge-card.unlocked .badge-status {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    /* Footer Data Bar */
+    .data-bar {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .data-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 18, 16, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 18px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-footer.spread {
+      justify-content: space-between;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .random-spotlight {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .random-num {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+    }
+
+    .random-amt {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .diff-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .diff-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .diff-btn span {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .diff-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .diff-btn.active span {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    [data-theme="dark"] .diff-btn.active span {
+      color: rgba(6, 33, 29, 0.78);
+    }
+
+    .danger-box {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      background: #102421;
+      color: #f4faf9;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 12px 10px 15px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-btn {
+      border: 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+    }
+
+    .toast-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .toast-btn.accent {
+      background: #14b8a6;
+      color: #04211e;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    /* Print Header (hidden on screen) */
+    .print-only {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .tiles-grid {
+        grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+        gap: 6px;
+      }
+      .tile {
+        min-height: 50px;
+      }
+      .history-row {
+        align-items: flex-start;
+      }
+      .history-date {
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .container {
+        padding: 12px 10px 64px;
+      }
+      .tab-btn {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+      }
+      .diff-pills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Print Sheet Styling */
+    @media print {
+      @page { margin: 10mm; }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+      .header-actions,
+      .settings-group,
+      .tabs-bar,
+      .toolbar,
+      .grid-hint,
+      .data-bar,
+      .modal-backdrop,
+      .toast,
+      #confettiCanvas,
+      .tab-panel:not(#panel-grid) {
+        display: none !important;
+      }
+      #panel-grid {
+        display: block !important;
+      }
+      .print-only {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 11px;
+        color: #333;
+      }
+      .hero-card {
+        border: 1px solid #999;
+        box-shadow: none;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: #fff !important;
+      }
+      .hero-total {
+        color: #000 !important;
+        font-size: 20px;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 8px;
+      }
+      .kpi-tile {
+        background: #fff !important;
+        border: 1px solid #bbb;
+        padding: 6px 8px;
+      }
+      .grid-card {
+        border: 0;
+        padding: 0;
+        box-shadow: none;
+        background: #fff !important;
+      }
+      .tiles-grid {
+        grid-template-columns: repeat(15, 1fr) !important;
+        gap: 3px !important;
+      }
+      .tile {
+        min-height: 29px !important;
+        padding: 2px 1px !important;
+        border: 1px solid #888 !important;
+        border-radius: 3px !important;
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .tile-num {
+        font-size: 9px !important;
+      }
+      .tile-amt {
+        font-size: 6px !important;
+        color: #444 !important;
+      }
+      .tile.completed {
+        background: #d1fae5 !important;
+        border-color: #059669 !important;
+        color: #064e3b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .tile.completed .tile-amt {
+        color: #065f46 !important;
+      }
+      .tile-check {
+        top: 1px;
+        right: 2px;
+        font-size: 7px;
+      }
+      .tile-note-dot {
+        display: none;
+      }
+      .progress-fill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">365</div>
+        <div>
+          <h1>365-Day Savings Challenge</h1>
+          <div class="brand-sub">
+            <span>Pick one number a day and save that amount</span>
+            <span class="save-pill" id="saveStatus" title="Progress is stored automatically in this browser">
+              <span class="save-dot"></span>
+              <span id="saveStatusText">Saved on device</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="btnRandomTop" type="button" title="Pick a random remaining number">
+          🎲 Pick Random
+        </button>
+        <button class="btn" id="btnExportCsv" type="button" title="Export progress as CSV">
+          ⬇ CSV
+        </button>
+        <button class="btn" id="btnPrint" type="button" title="Print 1-365 savings sheet">
+          🖨 Print
+        </button>
+        <button class="btn btn-icon" id="btnTheme" type="button" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Dashboard -->
+    <section class="hero-card" aria-label="Savings dashboard">
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">Total Saved vs. Challenge Goal</div>
+          <div class="hero-amount">
+            <span class="hero-total" id="kpiTotalSaved">₹0</span>
+            <span class="hero-goal" id="kpiGoal">/ ₹66,795</span>
+            <span class="pct-badge" id="kpiPctBadge">0.0%</span>
+          </div>
+        </div>
+
+        <div class="settings-group" aria-label="Currency and multiplier settings">
+          <div class="seg-control" id="currencyGroup" role="group" aria-label="Currency">
+            <button type="button" class="seg-btn active" data-currency="INR">₹</button>
+            <button type="button" class="seg-btn" data-currency="USD">$</button>
+            <button type="button" class="seg-btn" data-currency="EUR">€</button>
+            <button type="button" class="seg-btn" data-currency="GBP">£</button>
+          </div>
+          <div class="seg-control" id="multiplierGroup" role="group" aria-label="Amount multiplier">
+            <button type="button" class="seg-btn active" data-multiplier="1">1×</button>
+            <button type="button" class="seg-btn" data-multiplier="2">2×</button>
+            <button type="button" class="seg-btn" data-multiplier="5">5×</button>
+            <button type="button" class="seg-btn" data-multiplier="10">10×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mainProgressBar">
+        <div class="progress-fill" id="mainProgressFill"></div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Remaining Amount</div>
+          <div class="kpi-tile-value" id="kpiRemaining">₹66,795</div>
+          <div class="kpi-tile-sub" id="kpiRemainingDays">365 numbers left</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Days Completed</div>
+          <div class="kpi-tile-value" id="kpiDaysDone">0 / 365</div>
+          <div class="kpi-tile-sub" id="kpiAvgSaved">Avg saved: —</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Current Streak</div>
+          <div class="kpi-tile-value" id="kpiStreak">0 days</div>
+          <div class="kpi-tile-sub" id="kpiBestStreak">Best: 0 days</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Highest Tile Saved</div>
+          <div class="kpi-tile-value" id="kpiHighest">—</div>
+          <div class="kpi-tile-sub" id="kpiHighestAmt">Tap any tile to begin</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="print-only" id="printMeta"></div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar">
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="grid" id="tab-grid" type="button">
+          Grid (1–365)
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="history" id="tab-history" type="button">
+          History Log
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="progress" id="tab-progress" type="button">
+          Progress &amp; Milestones
+        </button>
+      </nav>
+    </div>
+
+    <!-- GRID PANEL -->
+    <main class="tab-panel active" id="panel-grid" role="tabpanel" aria-labelledby="tab-grid">
+      <div class="toolbar">
+        <div class="filter-pills" id="filterPills" role="group" aria-label="Filter tiles">
+          <button type="button" class="pill active" data-filter="all" id="filterAll">All (365)</button>
+          <button type="button" class="pill" data-filter="remaining" id="filterRemaining">Remaining (365)</button>
+          <button type="button" class="pill" data-filter="completed" id="filterCompleted">Completed (0)</button>
+        </div>
+
+        <div class="toolbar-right">
+          <form class="jump-form" id="jumpForm" aria-label="Jump to tile number">
+            <input type="number" min="1" max="365" inputmode="numeric" class="jump-input" id="jumpInput" placeholder="Tile #1–365" aria-label="Tile number to jump to" />
+            <button type="submit" class="btn btn-sm">Go</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <div class="grid-hint">
+          <span>Tap an unticked number to save it for today. Tap a green tile to edit its date, account tag, or note.</span>
+          <span class="legend">
+            <span class="legend-item"><span class="swatch"></span> Remaining</span>
+            <span class="legend-item"><span class="swatch done"></span> Saved</span>
+          </span>
+        </div>
+
+        <div class="tiles-grid" id="tilesGrid" aria-label="Numbers 1 to 365"></div>
+        <div class="empty-state" id="gridEmpty" style="display:none;">
+          <div class="empty-state-icon" id="gridEmptyIcon">🌱</div>
+          <h3 id="gridEmptyTitle">No tiles here yet</h3>
+          <p id="gridEmptyDesc">Tap any number under "All" or use Pick Random to log your first saving.</p>
+          <button type="button" class="btn btn-primary" id="gridEmptyBtn">Show All Tiles</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- HISTORY PANEL -->
+    <section class="tab-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history">
+      <div class="history-controls">
+        <input type="search" class="search-input" id="historySearch" placeholder="Search tile number or note..." aria-label="Search history logs" />
+        <div class="filter-pills" id="historyTagFilter" role="group" aria-label="Filter by deposit tag">
+          <button type="button" class="pill active" data-tag="all">All Accounts</button>
+          <button type="button" class="pill" data-tag="Bank Account">Bank</button>
+          <button type="button" class="pill" data-tag="UPI/Wallet">UPI/Wallet</button>
+          <button type="button" class="pill" data-tag="Cash">Cash</button>
+          <button type="button" class="pill" data-tag="Mutual Fund/RD">MF/RD</button>
+        </div>
+      </div>
+
+      <div id="historyContainer"></div>
+    </section>
+
+    <!-- PROGRESS PANEL -->
+    <section class="tab-panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress">
+      <div class="progress-layout">
+        <div class="card">
+          <h2 class="card-title">Cumulative Savings Over Time</h2>
+          <p class="card-sub">Hover or tap any point to inspect your running total against your challenge goal.</p>
+          <div class="chart-wrap">
+            <canvas class="chart-canvas" id="savingsChart" aria-label="Cumulative savings line chart"></canvas>
+            <div class="chart-tooltip" id="chartTooltip"></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2 class="card-title">Completion by Range</h2>
+            <p class="card-sub">Track which buckets of the 1–365 sheet are finished.</p>
+            <div id="rangeBreakdown"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Savings by Account / Tag</h2>
+            <p class="card-sub">See where your saved money is parked.</p>
+            <div id="tagBreakdown"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Milestone Badges</h2>
+          <p class="card-sub" id="milestoneCountSub">0 of 12 badges unlocked</p>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Backup & Reset Footer -->
+    <footer class="data-bar">
+      <div>
+        <strong>Local Storage Backup:</strong> All progress saves automatically in this browser. Export a JSON backup anytime to move progress to another device.
+      </div>
+      <div class="data-actions">
+        <button type="button" class="btn btn-sm" id="btnBackupJson">⬇ Backup JSON</button>
+        <button type="button" class="btn btn-sm" id="btnRestoreJson">⬆ Restore JSON</button>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" />
+        <button type="button" class="btn btn-sm btn-danger-outline" id="btnResetOpen">Reset Challenge</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Random Picker Modal -->
+  <div class="modal-backdrop" id="randomModal" role="dialog" aria-modal="true" aria-labelledby="randomModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="randomModalTitle">🎲 Random Number Picker</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="randomModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="diff-pills" id="difficultyGroup">
+          <button type="button" class="diff-btn active" data-diff="any">Any<span>1–365</span></button>
+          <button type="button" class="diff-btn" data-diff="easy">Easy<span>1–100</span></button>
+          <button type="button" class="diff-btn" data-diff="medium">Medium<span>101–250</span></button>
+          <button type="button" class="diff-btn" data-diff="hard">High<span>251–365</span></button>
+        </div>
+
+        <div class="random-spotlight">
+          <div class="random-num" id="randomNumDisplay">—</div>
+          <div class="random-amt" id="randomAmtDisplay">Choose a range and spin</div>
+        </div>
+
+        <div id="randomExtraFields">
+          <div class="field">
+            <label for="randomTag">Where did you save it?</label>
+            <select id="randomTag" class="select">
+              <option value="Bank Account">Bank Account</option>
+              <option value="UPI/Wallet">UPI/Wallet</option>
+              <option value="Cash">Cash</option>
+              <option value="Mutual Fund/RD">Mutual Fund/RD</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="randomNote">Optional note</label>
+            <input type="text" id="randomNote" class="input" maxlength="160" placeholder="e.g., Transferred from salary account" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer spread">
+        <button type="button" class="btn" id="btnSpinAgain">🔄 Spin Again</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" data-close="randomModal">Close</button>
+          <button type="button" class="btn btn-primary" id="btnMarkRandom" disabled>✓ Mark Saved</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Completed Tile Modal -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="editModalTitle">Tile #1</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="editModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom:14px; display:flex; align-items:baseline; justify-content:space-between; padding:10px 12px; border-radius:10px; background:var(--success-soft); color:var(--success);">
+          <span style="font-size:0.8rem; font-weight:700;">Amount Saved</span>
+          <strong style="font-size:1.25rem;" id="editAmountDisplay">₹1</strong>
+        </div>
+
+        <div class="field">
+          <label for="editDate">Date Saved</label>
+          <input type="date" id="editDate" class="input" />
+        </div>
+        <div class="field">
+          <label for="editTag">Deposit Tag / Account</label>
+          <select id="editTag" class="select">
+            <option value="Bank Account">Bank Account</option>
+            <option value="UPI/Wallet">UPI/Wallet</option>
+            <option value="Cash">Cash</option>
+            <option value="Mutual Fund/RD">Mutual Fund/RD</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="editNote">Note</label>
+          <textarea id="editNote" class="textarea" maxlength="200" placeholder="Add a short note (e.g., UPI ref, piggy bank, FD top-up)..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer spread">
+        <button type="button" class="btn btn-danger-outline" id="btnUnmarkTile">Unmark Tile</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" data-close="editModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="btnSaveTile">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Double-Confirmation Reset Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="resetModalTitle">Reset Challenge?</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="resetModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="resetStep1">
+        <div class="danger-box" id="resetSummaryText">
+          This will clear all saved tiles and notes stored on this device.
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+          Consider downloading a <strong>CSV</strong> or <strong>JSON Backup</strong> first so you can restore your history later if needed.
+        </p>
+      </div>
+      <div class="modal-body" id="resetStep2" style="display:none;">
+        <div class="danger-box">
+          Final confirmation: this cannot be undone unless you have a JSON backup.
+        </div>
+        <div class="field">
+          <label for="resetConfirmInput">Type <strong>RESET</strong> to confirm</label>
+          <input type="text" id="resetConfirmInput" class="input" autocomplete="off" placeholder="RESET" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="resetModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btnResetNext">Continue</button>
+        <button type="button" class="btn btn-danger" id="btnResetConfirm" style="display:none;" disabled>Erase All Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <span id="toastActions" style="display:inline-flex; gap:6px;"></span>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'savings_365_tracker_v1';
+      const TOTAL_TILES = 365;
+      const BASE_GOAL = (TOTAL_TILES * (TOTAL_TILES + 1)) / 2; // 66795
+
+      const CURRENCIES = {
+        INR: { symbol: '₹', locale: 'en-IN' },
+        USD: { symbol: '$', locale: 'en-US' },
+        EUR: { symbol: '€', locale: 'en-IE' },
+        GBP: { symbol: '£', locale: 'en-GB' }
+      };
+
+      const TAGS = ['Bank Account', 'UPI/Wallet', 'Cash', 'Mutual Fund/RD'];
+      const TAG_CLASS = {
+        'Bank Account': 'tag-bank',
+        'UPI/Wallet': 'tag-upi',
+        'Cash': 'tag-cash',
+        'Mutual Fund/RD': 'tag-mf'
+      };
+      const TAG_COLOR = {
+        'Bank Account': '#2563eb',
+        'UPI/Wallet': '#7c3aed',
+        'Cash': '#059669',
+        'Mutual Fund/RD': '#d97706'
+      };
+
+      const RANGES = [
+        { label: '1 – 100', start: 1, end: 100 },
+        { label: '101 – 200', start: 101, end: 200 },
+        { label: '201 – 300', start: 201, end: 300 },
+        { label: '301 – 365', start: 301, end: 365 }
+      ];
+
+      const DIFFICULTY = {
+        any: [1, 365],
+        easy: [1, 100],
+        medium: [101, 250],
+        hard: [251, 365]
+      };
+
+      const CONFETTI_MILESTONES = new Set([1, 7, 14, 30, 50, 100, 183, 250, 300, 365]);
+
+      const BADGES = [
+        { id: 'first', emoji: '🌱', name: 'First Step', desc: 'Save your 1st number', test: s => s.count >= 1 },
+        { id: 'week', emoji: '📅', name: 'One Week In', desc: '7 tiles completed', test: s => s.count >= 7 },
+        { id: 'streak7', emoji: '🔥', name: '7-Day Streak', desc: 'Save 7 days in a row', test: s => s.bestStreak >= 7 },
+        { id: 'twoWeeks', emoji: '⚡', name: 'Habit Builder', desc: '14 tiles completed', test: s => s.count >= 14 },
+        { id: 'month', emoji: '🌙', name: 'Monthly Mover', desc: '30 tiles completed', test: s => s.count >= 30 },
+        { id: 'fifty', emoji: '⭐', name: 'Half-Century', desc: '50 tiles completed', test: s => s.count >= 50 },
+        { id: 'hundred', emoji: '💯', name: 'Century Club', desc: '100 tiles completed', test: s => s.count >= 100 },
+        { id: 'bigTile', emoji: '🦁', name: 'Big Ticket', desc: 'Save a tile 300 or higher', test: s => s.highest >= 300 },
+        { id: 'halfway', emoji: '🏔️', name: 'Halfway Hero', desc: '183 tiles completed', test: s => s.count >= 183 },
+        { id: 'club250', emoji: '🚀', name: '250 Strong', desc: '250 tiles completed', test: s => s.count >= 250 },
+        { id: 'club300', emoji: '💎', name: 'Final Stretch', desc: '300 tiles completed', test: s => s.count >= 300 },
+        { id: 'master', emoji: '🏆', name: 'Challenge Master', desc: 'All 365 tiles saved!', test: s => s.count >= 365 }
+      ];
+
+      // Default state
+      let state = {
+        currency: 'INR',
+        multiplier: 1,
+        theme: null,
+        defaultTag: 'Bank Account',
+        entries: {} // { "42": { date: "YYYY-MM-DD", tag: "Bank Account", note: "", ts: 123 } }
+      };
+
+      let ui = {
+        activeTab: 'grid',
+        filter: 'all',
+        historyTag: 'all',
+        historySearch: '',
+        difficulty: 'any',
+        randomPicked: null,
+        randomSpinTimer: null,
+        editingTile: null,
+        chartPoints: []
+      };
+
+      let toastTimer = null;
+      let toastPaused = false;
+      let lastAddedTile = null;
+
+      // Utility helpers
+      const $ = id => document.getElementById(id);
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function isValidISODate(str) {
+        if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+        const [y, m, d] = str.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+      }
+
+      function isoToUtcDay(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+      }
+
+      function utcDayToIso(dayNum) {
+        const d = new Date(dayNum * 86400000);
+        return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+      }
+
+      function formatDatePretty(iso) {
+        if (!isValidISODate(iso)) return iso;
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
+      function formatMonthHeading(ym) {
+        const [y, m] = ym.split('-').map(Number);
+        const dt = new Date(y, m - 1, 1);
+        return dt.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      }
+
+      function formatMoney(amount, compact = false) {
+        const cfg = CURRENCIES[state.currency] || CURRENCIES.INR;
+        const num = Number(amount) || 0;
+        if (compact && Math.abs(num) >= 100000 && state.currency === 'INR') {
+          return `${cfg.symbol}${(num / 100000).toFixed(1).replace(/\.0$/, '')}L`;
+        }
+        if (compact && Math.abs(num) >= 10000) {
+          return `${cfg.symbol}${(num / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+        }
+        try {
+          return `${cfg.symbol}${num.toLocaleString(cfg.locale)}`;
+        } catch {
+          return `${cfg.symbol}${num}`;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function csvCell(val) {
+        let s = String(val ?? '');
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        if (/[",\n\r]/.test(s)) {
+          s = '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function sanitizeEntries(raw) {
+        const clean = {};
+        if (!raw || typeof raw !== 'object') return clean;
+        for (const [k, v] of Object.entries(raw)) {
+          const n = Number(k);
+          if (!Number.isInteger(n) || n < 1 || n > TOTAL_TILES || !v || typeof v !== 'object') continue;
+          const date = isValidISODate(v.date) ? v.date : todayISO();
+          const tag = TAGS.includes(v.tag) ? v.tag : 'Bank Account';
+          const note = typeof v.note === 'string' ? v.note.slice(0, 200) : '';
+          const ts = Number.isFinite(Number(v.ts)) ? Number(v.ts) : Date.now();
+          clean[String(n)] = { date, tag, note, ts };
+        }
+        return clean;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (CURRENCIES[parsed.currency]) state.currency = parsed.currency;
+              if ([1, 2, 5, 10].includes(Number(parsed.multiplier))) state.multiplier = Number(parsed.multiplier);
+              if (parsed.theme === 'dark' || parsed.theme === 'light') state.theme = parsed.theme;
+              if (TAGS.includes(parsed.defaultTag)) state.defaultTag = parsed.defaultTag;
+              state.entries = sanitizeEntries(parsed.entries);
+            }
+          }
+        } catch (err) {
+          $('saveStatusText').textContent = 'Storage unavailable';
+        }
+        if (!state.theme) {
+          state.theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        applyTheme();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const now = new Date();
+          const t = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          $('saveStatusText').textContent = `Saved ${t}`;
+        } catch (err) {
+          $('saveStatusText').textContent = 'Save failed (storage full)';
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        $('btnTheme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+        $('metaThemeColor').setAttribute('content', state.theme === 'dark' ? '#0b1413' : '#0f766e');
+      }
+
+      // Compute all metrics in one pass
+      function computeStats() {
+        const mult = state.multiplier;
+        const goal = BASE_GOAL * mult;
+        let baseSum = 0;
+        let count = 0;
+        let highest = 0;
+        const dateSet = new Set();
+        const tagTotals = { 'Bank Account': 0, 'UPI/Wallet': 0, 'Cash': 0, 'Mutual Fund/RD': 0 };
+        const tagCounts = { 'Bank Account': 0, 'UPI/Wallet': 0, 'Cash': 0, 'Mutual Fund/RD': 0 };
+
+        for (const [key, entry] of Object.entries(state.entries)) {
+          const n = Number(key);
+          baseSum += n;
+          count += 1;
+          if (n > highest) highest = n;
+          if (isValidISODate(entry.date)) dateSet.add(entry.date);
+          const tag = TAGS.includes(entry.tag) ? entry.tag : 'Bank Account';
+          tagTotals[tag] += n * mult;
+          tagCounts[tag] += 1;
+        }
+
+        const totalSaved = baseSum * mult;
+        const remaining = goal - totalSaved;
+        const pct = goal > 0 ? (totalSaved / goal) * 100 : 0;
+
+        // Streak math
+        const dayNums = Array.from(dateSet).map(isoToUtcDay).sort((a, b) => a - b);
+        let bestStreak = 0;
+        let run = 0;
+        for (let i = 0; i < dayNums.length; i++) {
+          if (i === 0 || dayNums[i] === dayNums[i - 1] + 1) run += 1;
+          else run = 1;
+          if (run > bestStreak) bestStreak = run;
+        }
+
+        let currentStreak = 0;
+        if (dayNums.length > 0) {
+          const todayDay = isoToUtcDay(todayISO());
+          const daySet = new Set(dayNums);
+          let cursor = daySet.has(todayDay) ? todayDay : (daySet.has(todayDay - 1) ? todayDay - 1 : null);
+          while (cursor !== null && daySet.has(cursor)) {
+            currentStreak += 1;
+            cursor -= 1;
+          }
+        }
+
+        return {
+          mult, goal, totalSaved, remaining, pct, count,
+          remainingDays: TOTAL_TILES - count,
+          highest,
+          avgSaved: count > 0 ? Math.round(totalSaved / count) : 0,
+          currentStreak, bestStreak,
+          tagTotals, tagCounts
+        };
+      }
+
+      // Render KPIs & controls
+      function renderKPIs(stats) {
+        $('kpiTotalSaved').textContent = formatMoney(stats.totalSaved);
+        $('kpiGoal').textContent = `/ ${formatMoney(stats.goal)}`;
+        $('kpiPctBadge').textContent = `${stats.pct.toFixed(1)}%`;
+        $('mainProgressFill').style.width = `${Math.min(100, stats.pct)}%`;
+        $('mainProgressBar').setAttribute('aria-valuenow', stats.pct.toFixed(1));
+
+        $('kpiRemaining').textContent = formatMoney(stats.remaining);
+        $('kpiRemainingDays').textContent = `${stats.remainingDays} ${stats.remainingDays === 1 ? 'number' : 'numbers'} left`;
+
+        $('kpiDaysDone').textContent = `${stats.count} / ${TOTAL_TILES}`;
+        $('kpiAvgSaved').textContent = stats.count > 0 ? `Avg saved: ${formatMoney(stats.avgSaved)}` : 'Avg saved: —';
+
+        $('kpiStreak').textContent = `${stats.currentStreak} ${stats.currentStreak === 1 ? 'day' : 'days'}`;
+        $('kpiBestStreak').textContent = `Best: ${stats.bestStreak} ${stats.bestStreak === 1 ? 'day' : 'days'}`;
+
+        if (stats.highest > 0) {
+          $('kpiHighest').textContent = `#${stats.highest}`;
+          $('kpiHighestAmt').textContent = `${formatMoney(stats.highest * stats.mult)} saved`;
+        } else {
+          $('kpiHighest').textContent = '—';
+          $('kpiHighestAmt').textContent = 'Tap any tile to begin';
+        }
+
+        // Sync segmented controls
+        document.querySelectorAll('#currencyGroup .seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.currency === state.currency);
+        });
+        document.querySelectorAll('#multiplierGroup .seg-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.multiplier) === state.multiplier);
+        });
+
+        // Filter counts
+        $('filterAll').textContent = `All (${TOTAL_TILES})`;
+        $('filterRemaining').textContent = `Remaining (${stats.remainingDays})`;
+        $('filterCompleted').textContent = `Completed (${stats.count})`;
+
+        // Print summary
+        $('printMeta').textContent = `365-Day Savings Sheet • Currency: ${state.currency} • Multiplier: ${state.multiplier}× • Saved: ${formatMoney(stats.totalSaved)} of ${formatMoney(stats.goal)} (${stats.count}/${TOTAL_TILES} days) • Printed on ${formatDatePretty(todayISO())}`;
+      }
+
+      // Render 1-365 grid
+      function renderGrid() {
+        const grid = $('tilesGrid');
+        const mult = state.multiplier;
+        const frag = document.createDocumentFragment();
+        let shown = 0;
+
+        for (let i = 1; i <= TOTAL_TILES; i++) {
+          const entry = state.entries[String(i)];
+          const isDone = Boolean(entry);
+          if (ui.filter === 'remaining' && isDone) continue;
+          if (ui.filter === 'completed' && !isDone) continue;
+
+          shown += 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile' + (isDone ? ' completed' : '') + (lastAddedTile === i ? ' pop' : '');
+          btn.dataset.tile = String(i);
+          btn.id = `tile-${i}`;
+          btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+          const amtText = formatMoney(i * mult);
+          btn.setAttribute(
+            'aria-label',
+            isDone
+              ? `Number ${i}, ${amtText}, saved on ${entry.date}. Tap to edit.`
+              : `Number ${i}, ${amtText}. Tap to mark saved today.`
+          );
+
+          if (isDone && entry.note && entry.note.trim()) {
+            const dot = document.createElement('span');
+            dot.className = 'tile-note-dot';
+            dot.title = entry.note;
+            btn.appendChild(dot);
+          }
+
+          const check = document.createElement('span');
+          check.className = 'tile-check';
+          check.setAttribute('aria-hidden', 'true');
+          check.textContent = '✓';
+          btn.appendChild(check);
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'tile-num';
+          numSpan.textContent = String(i);
+          btn.appendChild(numSpan);
+
+          const amtSpan = document.createElement('span');
+          amtSpan.className = 'tile-amt';
+          amtSpan.textContent = amtText;
+          btn.appendChild(amtSpan);
+
+          frag.appendChild(btn);
+        }
+
+        grid.innerHTML = '';
+        grid.appendChild(frag);
+        lastAddedTile = null;
+
+        const empty = $('gridEmpty');
+        if (shown === 0) {
+          empty.style.display = 'block';
+          if (ui.filter === 'completed') {
+            $('gridEmptyIcon').textContent = '🌱';
+            $('gridEmptyTitle').textContent = 'No numbers saved yet';
+            $('gridEmptyDesc').textContent = 'Pick any number from 1 to 365 to log your first deposit.';
+          } else {
+            $('gridEmptyIcon').textContent = '🏆';
+            $('gridEmptyTitle').textContent = 'Every single tile is complete!';
+            $('gridEmptyDesc').textContent = 'Congratulations on finishing the entire 365-Day Savings Challenge.';
+          }
+        } else {
+          empty.style.display = 'none';
+        }
+
+        document.querySelectorAll('#filterPills .pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.filter === ui.filter);
+        });
+      }
+
+      // Render History Log
+      function renderHistory() {
+        const container = $('historyContainer');
+        const q = ui.historySearch.trim().toLowerCase();
+        const tagFilter = ui.historyTag;
+
+        const rows = Object.entries(state.entries)
+          .map(([k, entry]) => ({ tile: Number(k), ...entry }))
+          .filter(item => {
+            if (tagFilter !== 'all' && item.tag !== tagFilter) return false;
+            if (!q) return true;
+            const matchTile = String(item.tile).includes(q) || `#${item.tile}`.includes(q);
+            const matchNote = (item.note || '').toLowerCase().includes(q);
+            const matchTag = (item.tag || '').toLowerCase().includes(q);
+            const matchDate = (item.date || '').includes(q);
+            return matchTile || matchNote || matchTag || matchDate;
+          })
+          .sort((a, b) => {
+            if (b.date !== a.date) return b.date.localeCompare(a.date);
+            return (b.ts || 0) - (a.ts || 0);
+          });
+
+        if (rows.length === 0) {
+          container.innerHTML = `
+            <div class="card empty-state">
+              <div class="empty-state-icon">📒</div>
+              <h3>${Object.keys(state.entries).length === 0 ? 'No savings logged yet' : 'No matching entries'}</h3>
+              <p>${Object.keys(state.entries).length === 0 ? 'Tick off any tile on the Grid tab and your history log will appear here grouped by month.' : 'Try clearing your search or switching the account filter.'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const groups = new Map();
+        for (const row of rows) {
+          const ym = (row.date || todayISO()).slice(0, 7);
+          if (!groups.has(ym)) groups.set(ym, []);
+          groups.get(ym).push(row);
+        }
+
+        const html = [];
+        for (const [ym, items] of groups.entries()) {
+          const total = items.reduce((s, x) => s + x.tile * state.multiplier, 0);
+          html.push(`<div class="month-group">`);
+          html.push(`<div class="month-header"><span>${escapeHtml(formatMonthHeading(ym))}</span><span class="month-meta">${items.length} ${items.length === 1 ? 'deposit' : 'deposits'} • ${escapeHtml(formatMoney(total))}</span></div>`);
+          for (const item of items) {
+            const cls = TAG_CLASS[item.tag] || 'tag-bank';
+            html.push(`
+              <div class="history-row" data-edit-tile="${item.tile}" role="button" tabindex="0" aria-label="Edit tile ${item.tile}">
+                <div class="history-left">
+                  <div class="history-badge">#${item.tile}</div>
+                  <div class="history-info">
+                    <div class="history-title">
+                      <span>${escapeHtml(formatMoney(item.tile * state.multiplier))}</span>
+                      <span class="tag-pill ${cls}">${escapeHtml(item.tag)}</span>
+                    </div>
+                    ${item.note ? `<div class="history-note">${escapeHtml(item.note)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="history-date">
+                  <div>${escapeHtml(formatDatePretty(item.date))}</div>
+                  <div style="color:var(--primary); font-weight:700; margin-top:2px;">Edit</div>
+                </div>
+              </div>
+            `);
+          }
+          html.push(`</div>`);
+        }
+
+        container.innerHTML = html.join('');
+      }
+
+      // Render Progress, Breakdowns & Badges
+      function renderProgress(stats) {
+        // Range breakdown
+        const rangeEl = $('rangeBreakdown');
+        rangeEl.innerHTML = RANGES.map(r => {
+          const totalInRange = r.end - r.start + 1;
+          const rangeGoal = ((r.start + r.end) * totalInRange / 2) * state.multiplier;
+          let done = 0;
+          let saved = 0;
+          for (let i = r.start; i <= r.end; i++) {
+            if (state.entries[String(i)]) {
+              done += 1;
+              saved += i * state.multiplier;
+            }
+          }
+          const pct = (done / totalInRange) * 100;
+          return `
+            <div class="range-row">
+              <div class="range-head">
+                <span>${r.label}</span>
+                <span class="range-sub">${done}/${totalInRange} tiles (${pct.toFixed(0)}%) • ${escapeHtml(formatMoney(saved))} / ${escapeHtml(formatMoney(rangeGoal))}</span>
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill" style="width:${pct.toFixed(1)}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Tag breakdown
+        const tagEl = $('tagBreakdown');
+        const totalForShare = Math.max(stats.totalSaved, 1);
+        tagEl.innerHTML = TAGS.map(tag => {
+          const amt = stats.tagTotals[tag] || 0;
+          const cnt = stats.tagCounts[tag] || 0;
+          const pct = stats.totalSaved > 0 ? (amt / totalForShare) * 100 : 0;
+          return `
+            <div class="range-row">
+              <div class="range-head">
+                <span>${escapeHtml(tag)}</span>
+                <span class="range-sub">${cnt} ${cnt === 1 ? 'tile' : 'tiles'} • ${escapeHtml(formatMoney(amt))} (${pct.toFixed(0)}%)</span>
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill" style="width:${pct.toFixed(1)}%; background:${TAG_COLOR[tag]};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Badges
+        let unlocked = 0;
+        const badgesHtml = BADGES.map(b => {
+          const ok = b.test(stats);
+          if (ok) unlocked += 1;
+          return `
+            <div class="badge-card ${ok ? 'unlocked' : ''}">
+              <div class="badge-emoji">${b.emoji}</div>
+              <div class="badge-name">${escapeHtml(b.name)}</div>
+              <div class="badge-desc">${escapeHtml(b.desc)}</div>
+              <span class="badge-status">${ok ? 'Unlocked' : 'Locked'}</span>
+            </div>
+          `;
+        }).join('');
+        $('badgesGrid').innerHTML = badgesHtml;
+        $('milestoneCountSub').textContent = `${unlocked} of ${BADGES.length} badges unlocked`;
+
+        // Draw cumulative chart if Progress tab is active
+        if (ui.activeTab === 'progress') {
+          drawChart(stats);
+        }
+      }
+
+      // Native Crisp Canvas Line Chart (Zero CDN dependency!)
+      function drawChart(stats) {
+        const canvas = $('savingsChart');
+        const wrap = canvas.parentElement;
+        const width = Math.max(260, wrap.clientWidth);
+        const height = 250;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const styles = getComputedStyle(document.documentElement);
+        const colorPrimary = styles.getPropertyValue('--primary').trim() || '#0f766e';
+        const colorBorder = styles.getPropertyValue('--border').trim() || '#d5dfdc';
+        const colorMuted = styles.getPropertyValue('--text-muted').trim() || '#6c807c';
+        const colorAccent = styles.getPropertyValue('--accent').trim() || '#d97706';
+        const isDark = state.theme === 'dark';
+
+        // Aggregate daily deposits
+        const byDate = new Map();
+        for (const [k, entry] of Object.entries(state.entries)) {
+          const dt = isValidISODate(entry.date) ? entry.date : todayISO();
+          byDate.set(dt, (byDate.get(dt) || 0) + Number(k) * state.multiplier);
+        }
+
+        const sortedDates = Array.from(byDate.keys()).sort();
+        const pad = { top: 20, right: 18, bottom: 32, left: 60 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+
+        if (sortedDates.length === 0) {
+          ctx.fillStyle = colorMuted;
+          ctx.font = '600 13px ' + getComputedStyle(document.body).fontFamily;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Save your first tile to see your cumulative growth curve.', width / 2, height / 2);
+          ui.chartPoints = [];
+          return;
+        }
+
+        const series = [];
+        let running = 0;
+        for (const d of sortedDates) {
+          running += byDate.get(d);
+          series.push({ date: d, total: running, dayDelta: byDate.get(d) });
+        }
+
+        // Dynamic Y max (nice ceiling)
+        const rawMax = Math.max(running * 1.12, stats.goal * 0.05, 100);
+        const showGoalLine = running >= stats.goal * 0.25;
+        const yMax = showGoalLine ? Math.max(stats.goal, rawMax) : rawMax;
+
+        // Gridlines & Y labels
+        ctx.font = '600 11px ' + getComputedStyle(document.body).fontFamily;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        const steps = 4;
+        for (let i = 0; i <= steps; i++) {
+          const val = (yMax / steps) * i;
+          const y = pad.top + plotH - (i / steps) * plotH;
+          ctx.strokeStyle = colorBorder;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(width - pad.right, y);
+          ctx.stroke();
+
+          ctx.fillStyle = colorMuted;
+          ctx.fillText(formatMoney(Math.round(val), true), pad.left - 8, y);
+        }
+
+        // Goal dashed reference line if close enough to be meaningful
+        if (showGoalLine) {
+          const goalY = pad.top + plotH - (stats.goal / yMax) * plotH;
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = colorAccent;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, goalY);
+          ctx.lineTo(width - pad.right, goalY);
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = colorAccent;
+          ctx.textAlign = 'right';
+          ctx.fillText('Goal', width - pad.right - 2, goalY - 9);
+        }
+
+        // Compute plotted coordinates
+        const points = series.map((pt, idx) => {
+          const x = series.length === 1
+            ? pad.left + plotW / 2
+            : pad.left + (idx / (series.length - 1)) * plotW;
+          const y = pad.top + plotH - (pt.total / yMax) * plotH;
+          return { x, y, ...pt };
+        });
+        ui.chartPoints = points;
+
+        // Area fill
+        if (points.length >= 2) {
+          const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+          grad.addColorStop(0, isDark ? 'rgba(20,184,166,0.34)' : 'rgba(15,118,110,0.22)');
+          grad.addColorStop(1, 'rgba(15,118,110,0.0)');
+          ctx.beginPath();
+          ctx.moveTo(points[0].x, pad.top + plotH);
+          for (const p of points) ctx.lineTo(p.x, p.y);
+          ctx.lineTo(points[points.length - 1].x, pad.top + plotH);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Line
+          ctx.beginPath();
+          ctx.moveTo(points[0].x, points[0].y);
+          for (const p of points) ctx.lineTo(p.x, p.y);
+          ctx.strokeStyle = colorPrimary;
+          ctx.lineWidth = 2.6;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        // Points (draw dots nicely if reasonable count)
+        if (points.length <= 45) {
+          for (const p of points) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = colorPrimary;
+            ctx.fill();
+            ctx.strokeStyle = isDark ? '#121f1d' : '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        } else {
+          const last = points[points.length - 1];
+          ctx.beginPath();
+          ctx.arc(last.x, last.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = colorPrimary;
+          ctx.fill();
+        }
+
+        // X axis labels
+        ctx.fillStyle = colorMuted;
+        ctx.textBaseline = 'top';
+        const labelIndexes = points.length === 1
+          ? [0]
+          : points.length <= 5
+            ? points.map((_, i) => i)
+            : [0, Math.floor((points.length - 1) / 2), points.length - 1];
+        for (const idx of labelIndexes) {
+          const p = points[idx];
+          ctx.textAlign = idx === 0 && points.length > 1 ? 'left' : (idx === points.length - 1 && points.length > 1 ? 'right' : 'center');
+          ctx.fillText(formatDatePretty(p.date).replace(/ \d{4}$/, ''), p.x, pad.top + plotH + 9);
+        }
+      }
+
+      // Full render orchestrator
+      function renderAll() {
+        const stats = computeStats();
+        renderKPIs(stats);
+        renderGrid();
+        renderHistory();
+        renderProgress(stats);
+      }
+
+      // Toast helper
+      function showToast(message, actions = [], duration = 5000) {
+        clearTimeout(toastTimer);
+        $('toastMsg').textContent = message;
+        const actEl = $('toastActions');
+        actEl.innerHTML = '';
+        actions.forEach(a => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'toast-btn' + (a.accent ? ' accent' : '');
+          b.textContent = a.label;
+          b.addEventListener('click', () => {
+            hideToast();
+            a.onClick();
+          });
+          actEl.appendChild(b);
+        });
+        $('toast').classList.add('show');
+        toastPaused = false;
+        toastTimer = setTimeout(() => {
+          if (!toastPaused) hideToast();
+        }, duration);
+      }
+
+      function hideToast() {
+        clearTimeout(toastTimer);
+        $('toast').classList.remove('show');
+      }
+
+      $('toast').addEventListener('mouseenter', () => { toastPaused = true; });
+      $('toast').addEventListener('mouseleave', () => {
+        toastPaused = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 2200);
+      });
+
+      // Confetti (Canvas-based, lightweight, self-contained)
+      function launchConfetti(big = false) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = $('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = window.innerWidth;
+        const h = canvas.height = window.innerHeight;
+        const palette = ['#10b981', '#0f766e', '#f59e0b', '#3b82f6', '#a78bfa', '#f43f5e'];
+        const count = big ? 130 : 65;
+        const particles = Array.from({ length: count }, () => ({
+          x: w * (0.25 + Math.random() * 0.5),
+          y: h * 0.35,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -Math.random() * 10 - 3,
+          size: 5 + Math.random() * 5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 1
+        }));
+
+        let frame = 0;
+        function step() {
+          frame++;
+          ctx.clearRect(0, 0, w, h);
+          let alive = 0;
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.vx *= 0.99;
+            p.rot += p.vrot;
+            p.life -= 0.014;
+            if (p.life > 0 && p.y < h + 30) {
+              alive++;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.translate(p.x, p.y);
+              ctx.rotate((p.rot * Math.PI) / 180);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+              ctx.restore();
+            }
+          }
+          if (alive > 0 && frame < 180) {
+            requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      // Mark tile saved
+      function markTileSaved(tile, tag, note = '', date = todayISO()) {
+        state.entries[String(tile)] = {
+          date: isValidISODate(date) ? date : todayISO(),
+          tag: TAGS.includes(tag) ? tag : state.defaultTag,
+          note: String(note || '').slice(0, 200),
+          ts: Date.now()
+        };
+        if (TAGS.includes(tag)) state.defaultTag = tag;
+        lastAddedTile = tile;
+        saveState();
+        renderAll();
+
+        const count = Object.keys(state.entries).length;
+        let msg = `Saved #${tile} (${formatMoney(tile * state.multiplier)})`;
+        if (CONFETTI_MILESTONES.has(count)) {
+          launchConfetti(count === 365 || count === 100);
+          msg = count === 365
+            ? `🏆 You finished all 365 days!`
+            : `🎉 Milestone! ${count} days saved (+#${tile})`;
+        }
+
+        showToast(msg, [
+          {
+            label: 'Add Note',
+            accent: true,
+            onClick: () => openEditModal(tile)
+          },
+          {
+            label: 'Undo',
+            onClick: () => {
+              delete state.entries[String(tile)];
+              saveState();
+              renderAll();
+              showToast(`Undid tile #${tile}`, [], 2500);
+            }
+          }
+        ], 5200);
+      }
+
+      // Modal Helpers
+      function openModal(id) {
+        $(id).classList.add('open');
+      }
+
+      function closeModal(id) {
+        $(id).classList.remove('open');
+        if (id === 'randomModal' && ui.randomSpinTimer) {
+          clearInterval(ui.randomSpinTimer);
+          ui.randomSpinTimer = null;
+        }
+      }
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', e => {
+          if (e.target === bd) closeModal(bd.id);
+        });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(bd => closeModal(bd.id));
+        }
+      });
+
+      // Edit Modal
+      function openEditModal(tile) {
+        const entry = state.entries[String(tile)];
+        if (!entry) return;
+        ui.editingTile = tile;
+        $('editModalTitle').textContent = `Edit Tile #${tile}`;
+        $('editAmountDisplay').textContent = formatMoney(tile * state.multiplier);
+        $('editDate').value = isValidISODate(entry.date) ? entry.date : todayISO();
+        $('editTag').value = TAGS.includes(entry.tag) ? entry.tag : 'Bank Account';
+        $('editNote').value = entry.note || '';
+        openModal('editModal');
+      }
+
+      $('btnSaveTile').addEventListener('click', () => {
+        const tile = ui.editingTile;
+        if (!tile || !state.entries[String(tile)]) return;
+        const dateVal = $('editDate').value;
+        const tagVal = $('editTag').value;
+        const noteVal = $('editNote').value.trim().slice(0, 200);
+        state.entries[String(tile)] = {
+          date: isValidISODate(dateVal) ? dateVal : todayISO(),
+          tag: TAGS.includes(tagVal) ? tagVal : 'Bank Account',
+          note: noteVal,
+          ts: state.entries[String(tile)].ts || Date.now()
+        };
+        state.defaultTag = state.entries[String(tile)].tag;
+        saveState();
+        renderAll();
+        closeModal('editModal');
+        showToast(`Updated tile #${tile}`, [], 2500);
+      });
+
+      $('btnUnmarkTile').addEventListener('click', () => {
+        const tile = ui.editingTile;
+        if (!tile || !state.entries[String(tile)]) return;
+        const prev = { ...state.entries[String(tile)] };
+        delete state.entries[String(tile)];
+        saveState();
+        renderAll();
+        closeModal('editModal');
+        showToast(`Unmarked tile #${tile}`, [
+          {
+            label: 'Undo',
+            accent: true,
+            onClick: () => {
+              state.entries[String(tile)] = prev;
+              saveState();
+              renderAll();
+            }
+          }
+        ], 4500);
+      });
+
+      // Random Picker Modal
+      function getAvailableInDiff(diff) {
+        const [min, max] = DIFFICULTY[diff] || DIFFICULTY.any;
+        const list = [];
+        for (let i = min; i <= max; i++) {
+          if (!state.entries[String(i)]) list.push(i);
+        }
+        return list;
+      }
+
+      function spinRandom() {
+        clearInterval(ui.randomSpinTimer);
+        const pool = getAvailableInDiff(ui.difficulty);
+        if (pool.length === 0) {
+          ui.randomPicked = null;
+          $('randomNumDisplay').textContent = '✓';
+          $('randomAmtDisplay').textContent = 'No remaining numbers in this range!';
+          $('btnMarkRandom').disabled = true;
+          $('randomExtraFields').style.display = 'none';
+          return;
+        }
+        $('randomExtraFields').style.display = 'block';
+        $('btnMarkRandom').disabled = true;
+        let ticks = 0;
+        const maxTicks = 12;
+        ui.randomSpinTimer = setInterval(() => {
+          ticks++;
+          const temp = pool[Math.floor(Math.random() * pool.length)];
+          $('randomNumDisplay').textContent = `#${temp}`;
+          $('randomAmtDisplay').textContent = formatMoney(temp * state.multiplier);
+          if (ticks >= maxTicks) {
+            clearInterval(ui.randomSpinTimer);
+            ui.randomSpinTimer = null;
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
+            ui.randomPicked = chosen;
+            $('randomNumDisplay').textContent = `#${chosen}`;
+            $('randomAmtDisplay').textContent = `${formatMoney(chosen * state.multiplier)} • ${pool.length} left in range`;
+            $('btnMarkRandom').disabled = false;
+          }
+        }, 48);
+      }
+
+      $('btnRandomTop').addEventListener('click', () => {
+        $('randomTag').value = state.defaultTag;
+        $('randomNote').value = '';
+        openModal('randomModal');
+        spinRandom();
+      });
+
+      $('btnSpinAgain').addEventListener('click', spinRandom);
+
+      $('difficultyGroup').addEventListener('click', e => {
+        const btn = e.target.closest('.diff-btn');
+        if (!btn) return;
+        ui.difficulty = btn.dataset.diff;
+        document.querySelectorAll('#difficultyGroup .diff-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        spinRandom();
+      });
+
+      $('btnMarkRandom').addEventListener('click', () => {
+        if (!ui.randomPicked) return;
+        const tile = ui.randomPicked;
+        const tag = $('randomTag').value;
+        const note = $('randomNote').value.trim();
+        closeModal('randomModal');
+        markTileSaved(tile, tag, note, todayISO());
+      });
+
+      // Reset Modal (double confirmation)
+      $('btnResetOpen').addEventListener('click', () => {
+        const stats = computeStats();
+        $('resetSummaryText').textContent = `This will clear ${stats.count} saved ${stats.count === 1 ? 'tile' : 'tiles'} (${formatMoney(stats.totalSaved)}) stored in this browser.`;
+        $('resetStep1').style.display = 'block';
+        $('resetStep2').style.display = 'none';
+        $('btnResetNext').style.display = 'inline-flex';
+        $('btnResetConfirm').style.display = 'none';
+        $('resetConfirmInput').value = '';
+        $('btnResetConfirm').disabled = true;
+        openModal('resetModal');
+      });
+
+      $('btnResetNext').addEventListener('click', () => {
+        $('resetStep1').style.display = 'none';
+        $('resetStep2').style.display = 'block';
+        $('btnResetNext').style.display = 'none';
+        $('btnResetConfirm').style.display = 'inline-flex';
+        $('resetConfirmInput').focus();
+      });
+
+      $('resetConfirmInput').addEventListener('input', e => {
+        $('btnResetConfirm').disabled = e.target.value.trim().toUpperCase() !== 'RESET';
+      });
+
+      $('btnResetConfirm').addEventListener('click', () => {
+        if ($('resetConfirmInput').value.trim().toUpperCase() !== 'RESET') return;
+        state.entries = {};
+        saveState();
+        renderAll();
+        closeModal('resetModal');
+        showToast('Challenge reset. Fresh start!', [], 3000);
+      });
+
+      // Export CSV
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      $('btnExportCsv').addEventListener('click', () => {
+        const header = ['Tile', 'Amount', 'Currency', 'Multiplier', 'Date Saved', 'Account/Tag', 'Note'];
+        const lines = [header.map(csvCell).join(',')];
+        const tiles = Object.keys(state.entries).map(Number).sort((a, b) => a - b);
+        for (const t of tiles) {
+          const e = state.entries[String(t)];
+          lines.push([
+            t,
+            t * state.multiplier,
+            state.currency,
+            `${state.multiplier}x`,
+            e.date,
+            e.tag,
+            e.note || ''
+          ].map(csvCell).join(','));
+        }
+        downloadFile('\uFEFF' + lines.join('\r\n'), `365-savings-challenge-${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+        showToast(`Exported ${tiles.length} saved rows to CSV`, [], 3000);
+      });
+
+      // Backup / Restore JSON
+      $('btnBackupJson').addEventListener('click', () => {
+        const payload = JSON.stringify({
+          app: '365-day-savings-challenge',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          currency: state.currency,
+          multiplier: state.multiplier,
+          defaultTag: state.defaultTag,
+          entries: state.entries
+        }, null, 2);
+        downloadFile(payload, `365-savings-backup-${todayISO()}.json`, 'application/json');
+        showToast('Backup JSON downloaded', [], 3000);
+      });
+
+      $('btnRestoreJson').addEventListener('click', () => {
+        $('restoreFileInput').value = '';
+        $('restoreFileInput').click();
+      });
+
+      $('restoreFileInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const rawEntries = parsed && parsed.entries ? parsed.entries : parsed;
+            const clean = sanitizeEntries(rawEntries);
+            const restoredCount = Object.keys(clean).length;
+            if (restoredCount === 0 && (!parsed || !parsed.entries)) {
+              throw new Error('No valid entries');
+            }
+            if (CURRENCIES[parsed.currency]) state.currency = parsed.currency;
+            if ([1, 2, 5, 10].includes(Number(parsed.multiplier))) state.multiplier = Number(parsed.multiplier);
+            if (TAGS.includes(parsed.defaultTag)) state.defaultTag = parsed.defaultTag;
+            state.entries = clean;
+            saveState();
+            renderAll();
+            showToast(`Restored ${restoredCount} saved ${restoredCount === 1 ? 'tile' : 'tiles'} from backup`, [], 3800);
+          } catch {
+            showToast('Could not read backup file. Choose a valid JSON backup.', [], 4000);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Print
+      $('btnPrint').addEventListener('click', () => {
+        if (ui.activeTab !== 'grid') switchTab('grid');
+        setTimeout(() => window.print(), 80);
+      });
+
+      // Theme toggle
+      $('btnTheme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+        if (ui.activeTab === 'progress') drawChart(computeStats());
+      });
+
+      // Currency & Multiplier toggles
+      $('currencyGroup').addEventListener('click', e => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.currency = btn.dataset.currency;
+        saveState();
+        renderAll();
+      });
+
+      $('multiplierGroup').addEventListener('click', e => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.multiplier = Number(btn.dataset.multiplier);
+        saveState();
+        renderAll();
+      });
+
+      // Tab navigation
+      function switchTab(tab) {
+        ui.activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === tab;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${tab}`);
+        });
+        if (tab === 'progress') {
+          requestAnimationFrame(() => drawChart(computeStats()));
+        }
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Grid clicks
+      $('tilesGrid').addEventListener('click', e => {
+        const tileBtn = e.target.closest('.tile');
+        if (!tileBtn) return;
+        const tile = Number(tileBtn.dataset.tile);
+        if (state.entries[String(tile)]) {
+          openEditModal(tile);
+        } else {
+          markTileSaved(tile, state.defaultTag, '', todayISO());
+        }
+      });
+
+      // Filters
+      $('filterPills').addEventListener('click', e => {
+        const pill = e.target.closest('.pill');
+        if (!pill) return;
+        ui.filter = pill.dataset.filter;
+        renderGrid();
+      });
+
+      $('gridEmptyBtn').addEventListener('click', () => {
+        ui.filter = 'all';
+        renderGrid();
+      });
+
+      // Jump to tile
+      $('jumpForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const num = Number($('jumpInput').value);
+        if (!Number.isInteger(num) || num < 1 || num > TOTAL_TILES) {
+          showToast('Enter a number between 1 and 365', [], 2500);
+          return;
+        }
+        if (ui.filter !== 'all') {
+          ui.filter = 'all';
+          renderGrid();
+        }
+        const el = $(`tile-${num}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('highlight');
+          void el.offsetWidth;
+          el.classList.add('highlight');
+          el.focus({ preventScroll: true });
+        }
+      });
+
+      // History events
+      $('historySearch').addEventListener('input', e => {
+        ui.historySearch = e.target.value;
+        renderHistory();
+      });
+
+      $('historyTagFilter').addEventListener('click', e => {
+        const pill = e.target.closest('.pill');
+        if (!pill) return;
+        ui.historyTag = pill.dataset.tag;
+        document.querySelectorAll('#historyTagFilter .pill').forEach(p => {
+          p.classList.toggle('active', p === pill);
+        });
+        renderHistory();
+      });
+
+      $('historyContainer').addEventListener('click', e => {
+        const row = e.target.closest('[data-edit-tile]');
+        if (row) openEditModal(Number(row.dataset.editTile));
+      });
+
+      $('historyContainer').addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const row = e.target.closest('[data-edit-tile]');
+          if (row) {
+            e.preventDefault();
+            openEditModal(Number(row.dataset.editTile));
+          }
+        }
+      });
+
+      // Interactive Chart Tooltip
+      const chartCanvas = $('savingsChart');
+      const tooltip = $('chartTooltip');
+
+      function handleChartPointer(clientX, clientY) {
+        const pts = ui.chartPoints;
+        if (!pts || pts.length === 0) {
+          tooltip.style.opacity = '0';
+          return;
+        }
+        const rect = chartCanvas.getBoundingClientRect();
+        const mx = clientX - rect.left;
+        let closest = pts[0];
+        let bestDist = Math.abs(mx - pts[0].x);
+        for (const p of pts) {
+          const d = Math.abs(mx - p.x);
+          if (d < bestDist) {
+            bestDist = d;
+            closest = p;
+          }
+        }
+        tooltip.textContent = `${formatDatePretty(closest.date)}: ${formatMoney(closest.total)} (+${formatMoney(closest.dayDelta)})`;
+        tooltip.style.left = `${Math.min(Math.max(closest.x, 70), rect.width - 70)}px`;
+        tooltip.style.top = `${Math.max(closest.y, 26)}px`;
+        tooltip.style.opacity = '1';
+      }
+
+      chartCanvas.addEventListener('mousemove', e => handleChartPointer(e.clientX, e.clientY));
+      chartCanvas.addEventListener('mouseleave', () => { tooltip.style.opacity = '0'; });
+      chartCanvas.addEventListener('touchstart', e => {
+        if (e.touches && e.touches[0]) handleChartPointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      chartCanvas.addEventListener('touchend', () => {
+        setTimeout(() => { tooltip.style.opacity = '0'; }, 1800);
+      });
+
+      // Redraw chart on resize
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (ui.activeTab !== 'progress') return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => drawChart(computeStats()), 120);
+      });
+
+      // Boot
+      loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
